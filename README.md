@@ -99,3 +99,5 @@ The tests check all 44 gauges, input validation, units, temperature scaling, sea
 ## License
 
 The [MIT license](LICENSE) covers the code and generated data in this repository. It does not cover the linked website implementation or branding.
+
+See also: [AWG Wire Gauge Chart & Converter](https://github.com/wst2zy2wst-pixel/awg-wire-gauge) to look up the nominal diameter and cross-sectional area of each gauge.
