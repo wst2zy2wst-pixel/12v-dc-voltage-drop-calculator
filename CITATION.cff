@@ -1,0 +1,9 @@
+cff-version: "1.2.0"
+message: "If you use this software or its data, please cite this repository."
+type: software
+title: "12V DC voltage drop calculator"
+authors:
+  - name: "AWG Tools contributors"
+repository-code: "https://github.com/wst2zy2wst-pixel/12v-dc-voltage-drop-calculator"
+url: "https://awgtools.com/12v-wire-size-calculator/"
+license: MIT
