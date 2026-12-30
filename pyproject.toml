@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "awgtools-12v"
+version = "1.0.0"
+description = "12V DC voltage drop calculator for copper wire. Compare AWG sizes, load voltage and loop loss using a Python API or CLI."
+readme = "PYPI.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "AWG Tools contributors"}]
+keywords = ["12v", "awg", "dc", "voltage-drop", "copper", "wire-gauge", "electronics"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://awgtools.com/"
+"12V wire size calculator" = "https://awgtools.com/12v-wire-size-calculator/"
+Repository = "https://github.com/wst2zy2wst-pixel/12v-dc-voltage-drop-calculator"
+Issues = "https://github.com/wst2zy2wst-pixel/12v-dc-voltage-drop-calculator/issues"
+
+[project.scripts]
+awgtools-12v = "awgtools_12v.voltage_drop:main"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/voltage_drop.py", "/loads-12v.csv", "/test_voltage_drop.py",
+  "/__init__.py", "/__main__.py", "/LICENSE", "/CITATION.cff",
+  "/README.md", "/PYPI.md", "/pyproject.toml",
+]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["voltage_drop.py", "loads-12v.csv", "__init__.py", "__main__.py"]
+
+[tool.hatch.build.targets.wheel.sources]
+"" = "awgtools_12v"
