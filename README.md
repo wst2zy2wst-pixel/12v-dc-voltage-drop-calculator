@@ -1,10 +1,30 @@
-**[Interactive 12V wire size calculator](https://awgtools.com/12v-wire-size-calculator/) · [40 example loads and runs (CSV)](loads-12v.csv) · [Printable AWG chart](https://awgtools.com/actual-size-wire-gauge-chart/)**
-
 # 12V DC voltage drop calculator
 
-Compare copper wire gauges for a DC circuit. Enter a current, a cable run and a supply voltage to estimate voltage drop, load voltage and power lost in the outgoing and return conductors. Run it offline with Python 3.9+ and the standard library.
+Estimate how much voltage reaches a DC load and how much power the copper wiring dissipates. Compare gauges in the [12V wire size calculator on awgtools.com](https://awgtools.com/12v-wire-size-calculator/) or run the Python CLI offline with Python 3.9+ and the standard library.
+
+[40 example loads and runs (CSV)](loads-12v.csv) · [Printable AWG chart](https://awgtools.com/actual-size-wire-gauge-chart/)
 
 **Voltage drop is only one sizing constraint.** The smallest area meeting a drop target can still overheat. Independently check ampacity, insulation, installation conditions, connections, overcurrent protection and applicable requirements before choosing a wire. This tool does not specify a safe wire or fuse size.
+
+## A 12 V supply feeding four rack fans
+
+A rack has four [Noctua NF-F12 industrialPPC-3000 PWM fans](https://www.noctua.at/en/products/nf-f12-industrialppc-3000-pwm/specifications) on a shared DC supply. Noctua lists a maximum input current of 0.30 A per fan at a rated 12 V. For this example, assume all four draw that current at once, giving **1.20 A** through the shared feed.
+
+The supply is 4 m from the fan hub. The positive wire and a matching copper return make an **8 m loop**. With an illustrative 3% drop budget, the pair can lose up to **0.36 V**. How much does the copper temperature change the estimate?
+
+```sh
+python3 voltage_drop.py --amps 1.2 --length 4 --unit m --awg 20 --temp-c 20
+python3 voltage_drop.py --amps 1.2 --length 4 --unit m --awg 20 --temp-c 60
+python3 voltage_drop.py --amps 1.2 --length 4 --unit m --awg 18 --temp-c 60
+```
+
+| Shared feed | Copper temperature | Loop drop | Drop (%) | Hub voltage | Loop loss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20 AWG | 20 °C | 0.320 V | 2.66% | 11.680 V | 0.384 W |
+| 20 AWG | 60 °C | 0.370 V | 3.08% | 11.630 V | 0.444 W |
+| 18 AWG | 60 °C | 0.233 V | 1.94% | 11.767 V | 0.279 W |
+
+At 60 °C, the 20 AWG pair exceeds this budget by about 10 mV. The 18 AWG pair leaves about 127 mV for other losses. These are calculated values at the hub. The two copper temperatures are assumptions. The calculation excludes startup current, connectors, the hub electronics and individual fan leads.
 
 ## Try a 15 ft run
 
